@@ -1,2 +1,42 @@
-# campusflow-college-management
-Responsive college management system with student registration, login, attendance tracking, student records, and reports.
+# CampusFlow College Management System
+
+CampusFlow is a responsive college management system for managing student accounts, student records, and daily attendance from one clean dashboard.
+
+## Features
+
+- Student registration and login
+- Persistent browser-based demo data using localStorage
+- Dashboard with student and attendance metrics
+- Searchable student directory with course filters
+- Date-based attendance marking
+- Mark-all-present workflow
+- Attendance reports with follow-up recommendations
+- Responsive layouts for desktop, tablet, and mobile
+- Accessible focus states and reduced-motion support
+
+## Demo login
+
+```text
+Email: student@campusflow.edu
+Password: student123
+```
+
+## Run locally
+
+This is a static frontend project, so no build step is required.
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open `http://localhost:4173` in your browser.
+
+## Project files
+
+- `index.html` — application shell
+- `styles.css` — responsive design system and layouts
+- `app.js` — authentication, registration, student records, attendance, and reports
+
+## Production note
+
+This version is a frontend prototype. For production use, replace localStorage authentication with a secure backend, hashed passwords, role-based access, and a database.
