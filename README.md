@@ -2,6 +2,10 @@
 
 CampusFlow is a responsive college management system for managing student accounts, student records, and daily attendance from one clean dashboard.
 
+## Live demo
+
+Visit the deployed application: [CampusFlow College Management](https://campusflow-college-management.vercel.app)
+
 ## Features
 
 - Student registration and login
