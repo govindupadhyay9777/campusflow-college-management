@@ -9,6 +9,9 @@ Visit the deployed application: [CampusFlow College Management](https://campusfl
 ## Features
 
 - Student registration and login
+- Separate teacher and student workspaces
+- Teacher-only attendance marking and student management
+- Student-only personal attendance history and profile view
 - Persistent browser-based demo data using localStorage
 - Dashboard with student and attendance metrics
 - Searchable student directory with course filters
@@ -23,6 +26,13 @@ Visit the deployed application: [CampusFlow College Management](https://campusfl
 ```text
 Email: student@campusflow.edu
 Password: student123
+```
+
+Teacher demo:
+
+```text
+Email: teacher@campusflow.edu
+Password: teacher123
 ```
 
 ## Run locally
