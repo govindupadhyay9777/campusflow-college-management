@@ -10,7 +10,7 @@ export default async function handler(req,res){
   if(req.method==='GET'&&action==='me'){
    const session=await loadSession(req);
    if(!session)return res.status(401).json({error:'Unauthorized'});
-   return res.status(200).json({user:{id:session.id,email:session.email,role:session.role,name:session.display_name}});
+   const csrf=randomToken();await getPool().query('UPDATE sessions SET csrf_hash=$1 WHERE id=$2',[hashToken(csrf),session.session_id]);return res.status(200).json({user:{id:session.id,email:session.email,role:session.role,name:session.display_name},csrf});
   }
   if(req.method!=='POST'||!allowedOrigin(req))return res.status(403).json({error:'Forbidden'});
   if(action==='login'){
