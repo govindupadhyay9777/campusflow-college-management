@@ -54,3 +54,7 @@ Then open `http://localhost:4173` in your browser.
 ## Production note
 
 This version is a frontend prototype. For production use, replace localStorage authentication with a secure backend, hashed passwords, role-based access, and a database.
+
+## In-progress secure upgrade
+
+Security and attendance improvements are being developed on the [`upgrade/attendance-security-foundation`](https://github.com/govindupadhyay9777/campusflow-college-management/tree/upgrade/attendance-security-foundation) branch. This branch is not yet production ready. See [Upgrade Status](docs/UPGRADE_STATUS.md) on that branch for implemented fixes, database/API scaffolding, validation steps and remaining blockers. The live main-branch site remains an educational browser-only demonstration; never input real student data or reusable passwords.
