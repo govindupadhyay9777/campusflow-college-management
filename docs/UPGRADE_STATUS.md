@@ -30,7 +30,7 @@ This is an **incremental migration**, not a production-complete release. The liv
 ## Backend endpoint status
 - `GET /api/health`: DB connectivity check. Returns 503 when not configured.
 - `POST /api/auth?action=login`: approved-user login, creates server-side session and returns a CSRF token.
-- `GET /api/auth?action=me`: session identity. Note: CSRF token refresh on page reload is still pending.
+- `GET /api/auth?action=me`: session identity. CSRF is rotated when session identity is fetched.
 - `POST /api/auth?action=logout`: session revocation, needs CSRF header.
 - `POST /api/register`: invitation-only teacher/student account creation.
 - `GET /api/admin`: admin summary.
