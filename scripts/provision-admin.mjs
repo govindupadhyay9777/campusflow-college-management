@@ -1,0 +1,11 @@
+import argon2 from 'argon2';
+import {getPool} from '../lib/db.mjs';
+const email=(process.env.INITIAL_ADMIN_EMAIL||'').trim().toLowerCase();
+const password=process.env.INITIAL_ADMIN_PASSWORD||'';
+if(!email.includes('@')||password.length<16)throw Error('Set INITIAL_ADMIN_EMAIL and a strong INITIAL_ADMIN_PASSWORD (at least 16 characters).');
+const pool=getPool();
+const result=await pool.query("SELECT count(*)::int AS n FROM users WHERE role='admin'");
+if(result.rows[0].n!==0)throw Error('Admin already exists; use the authorized admin workflow.');
+await pool.query('INSERT INTO users(email,password_hash,display_name,role) VALUES($1,$2,$3,$4)',[email,await argon2.hash(password,{type:argon2.argon2id}),'Campus Administrator','admin']);
+console.log('Initial administrator provisioned. Rotate the bootstrap credentials and remove them from the environment.');
+await pool.end();
