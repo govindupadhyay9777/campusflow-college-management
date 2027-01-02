@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check app.js && node --check api/auth.mjs && node --check api/attendance.mjs && node --check api/health.mjs"
+    "check": "node --check app.js && node --check api/auth.mjs && node --check api/attendance.mjs && node --check api/admin.mjs && node --check api/register.mjs && node --check api/health.mjs && node --check lib/session.mjs && node --check lib/db.mjs && node --check scripts/provision-admin.mjs"
   },
   "engines": {
     "node": ">=22"
